@@ -56,7 +56,6 @@ private:
      */
     void compileProgram(GLuint vertex_shader, GLuint fragment_shader);
 
-
 public: 
 
     ShaderProgram(const char* vertexPath, const char* fragmentPath) {
@@ -82,6 +81,8 @@ public:
     void setMat4x4(const std::string& name, const glm::mat4& value) const; 
 
     void setFloat(const std::string& name, float value) const;
+
+    void setInt(const std::string& name, int value) const;
 };
 
 #endif

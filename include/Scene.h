@@ -12,11 +12,11 @@
 #include "imgui_impl_glfw.h"
 #include "imgui_impl_opengl3.h"
 
-#include "models/ImportedModel.h"
+#include "models/ScalarField.h"
+#include "models/VectorField.h"
 #include "models/Axes.h"
 #include "models/Grid.h"
 #include "Model.h"
-#include "ModelImporter.h"
 #include "ShaderProgram.h"
 #include "WindowGL.h"
 #include "OrbitCamera.h"
