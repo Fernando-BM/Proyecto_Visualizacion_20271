@@ -13,6 +13,24 @@ Visualizador interactivo 3D desarrollado en **OpenGL 4.1 (Core)** y **C++17** co
 
 Al iniciar la aplicación se muestra un menú modal para elegir la función inicial.
 
+
+## Compilar y ejecutar
+
+Compilar:
+
+```bash
+cmake -B build
+cmake --build build
+```
+
+Ejecutar (desde la raíz del proyecto, para que encuentre las carpetas `shaders/` y `obj/`):
+
+```bash
+./build/visualizador
+```
+
+---
+
 ### Funciones disponibles
 
 | Tecla | Nombre | Fórmula |
