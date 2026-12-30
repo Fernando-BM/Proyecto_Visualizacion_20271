@@ -4,10 +4,76 @@ Repositorio de proyectos para la materia de Visualización.
 
 ## Integrantes
 
-- Mancera Quiroz Javier Alejandro 
+- Mancera Quiroz Javier Alejandro
 - Bernal Martínez Fernando
 
-Visualizador 3D en OpenGL 4.1 (core) que carga modelos `.obj`, los muestra como superficie, líneas o puntos, dibuja un eje coordenado en el origen y permite rotar el modelo desde una interfaz hecha con Dear ImGui.
+## Descripción
+
+Visualizador interactivo 3D desarrollado en **OpenGL 4.1 (Core)** y **C++17** con interfaz gráfica en **Dear ImGui**. Permite explorar superficies matemáticas tridimensionales junto con su **campo escalar** (con isolíneas/contornos configurables) y su **campo vectorial** (con *glyphs* de líneas o flechas y distintos mapas de color).
+
+Al iniciar la aplicación se muestra un menú modal para elegir la función inicial.
+
+### Funciones disponibles
+
+| Tecla | Nombre | Fórmula |
+| :---: | :--- | :--- |
+| `1` | Onda radial | $f(x, z) = \sin(\sqrt{x^2 + z^2})$ |
+| `2` | Olas de mar | $f(x, z) = \sin(x) \cdot \cos(z)$ |
+| `3` | Himmelblau | $f(x, z) = (x^2 + z - 11)^2 + (x + z^2 - 7)^2$ |
+| `4` | Silla Gaussiana | $f(x, z) = (x^2 - z^2) \cdot e^{-(x^2 + z^2)}$ |
+| `5` | Onda Senoidal | $f(x, z) = \sin(x + z)$ |
+
+### Características principales
+
+- **Malla 3D configurable:** ajuste de resolución (ancho y largo), escala en $Y$ y tamaño del dominio, con modos de renderizado en triángulos, líneas o puntos.
+- **Campo escalar:** visualización sobre el plano con activación/desactivación de curvas de contorno y slider de número de isolíneas (2 a 30).
+- **Campo vectorial:** representación mediante *Glyph Líneas* o *Glyph Flechas*, control de densidad (flechas por eje) y tamaño de flechas.
+- **Mapas de color con leyenda:** *Viridis*, *Plasma*, *Arcoíris*, *Frío - Cálido* y *Escala de grises*.
+- **Ejes coordenados y rotación:** referencia visual de ejes en el origen y rotación sobre los ejes X, Y o Z desde la interfaz o teclado.
+
+---
+
+## Controles y atajos de teclado
+
+### Malla y cámara
+
+| Tecla / Acción | Función |
+| :--- | :--- |
+| `Clic izquierdo + arrastrar` | Rotar cámara orbital |
+| `Enter` | Reiniciar posición de la cámara |
+| `Esc` | Cerrar la aplicación |
+| `+` / `=` | Aumentar resolución de la malla (+50 en ancho y largo) |
+| `-` | Disminuir resolución de la malla (-50 en ancho y largo) |
+| `↑` (Flecha arriba) | Aumentar el dominio de la malla (+2.0) |
+| `↓` (Flecha abajo) | Disminuir el dominio de la malla (-2.0) |
+
+### Modelos, primitivas y rotación
+
+| Tecla | Función |
+| :--- | :--- |
+| `1` – `5` | Cambiar entre las funciones matemáticas |
+| `T` | Modo de dibujo: **Triángulos** |
+| `L` | Modo de dibujo: **Líneas** |
+| `P` | Modo de dibujo: **Puntos** |
+| `X` (mantener) | Rotar el modelo sobre el eje X |
+| `Y` (mantener) | Rotar el modelo sobre el eje Y |
+| `Z` (mantener) | Rotar el modelo sobre el eje Z |
+
+---
+
+## Capturas de pantalla
+
+| Selector inicial | Onda radial |
+| :---: | :---: |
+| ![Selector inicial](images/1.jpg) | ![Onda radial](images/2.jpg) |
+
+| Olas de mar | Himmelblau |
+| :---: | :---: |
+| ![Olas de mar](images/3.png) | ![Himmelblau](images/4.png) |
+
+| Silla Gaussiana | Onda Senoidal |
+| :---: | :---: |
+| ![Silla Gaussiana](images/5.png) | ![Onda Senoidal](images/6.png) |
 
 ---
 
@@ -18,114 +84,7 @@ Visualizador 3D en OpenGL 4.1 (core) que carga modelos `.obj`, los muestra como 
 - GLFW, GLEW y GLM
 - Dear ImGui (incluida en `libs/`)
 
-Instalación en Ubuntu/Debian:
+### Instalación en Ubuntu/Debian
 
 ```bash
 sudo apt install build-essential cmake libglfw3-dev libglew-dev libglm-dev
-```
-
----
-
-## Compilar y ejecutar
-
-Compilar:
-
-```bash
-cmake -B build
-cmake --build build
-```
-
-Ejecutar (desde la raíz del proyecto, para que encuentre las carpetas `shaders/` y `obj/`):
-
-```bash
-./build/visualizador
-```
-
----
-
-## Cómo utilizar el programa
-
-Al iniciar se muestra el conejo junto con los ejes coordenados (X, Y, Z) dibujados en negro. El panel de herramientas está a la izquierda de la ventana.
-
-### Panel de herramientas
-
-| Sección | Control | Descripción |
-|---|---|---|
-| Modelo | Lista desplegable | Selecciona el modelo a mostrar: Conejo, Carro, Casa, Gato, Pescado, Tetera o Función. |
-| Modo de dibujo | Triángulos | Dibuja la superficie del modelo (`GL_TRIANGLES`). |
-| Modo de dibujo | Líneas | Dibuja las aristas de la malla (`GL_LINES`). |
-| Modo de dibujo | Puntos | Dibuja la nube de vértices (`GL_POINTS`). |
-| Rotación | Botón **Eje X** | Rota el modelo sobre el eje X. |
-| Rotación | Botón **Eje Y** | Rota el modelo sobre el eje Y. |
-| Rotación | Botón **Eje Z** | Rota el modelo sobre el eje Z. |
-
-### Teclado y mouse
-
-Además del panel, el programa se controla con el teclado:
-
-| Tecla | Acción |
-|---|---|
-| `T` | Modo de dibujo **Triángulos** (`GL_TRIANGLES`): muestra la superficie del modelo. |
-| `L` | Modo de dibujo **Líneas** (`GL_LINES`): dibuja las aristas de la malla. |
-| `P` | Modo de dibujo **Puntos** (`GL_POINTS`): dibuja la nube de vértices. |
-| `1` a `7` | Cambian de modelo: 1 Conejo, 2 Carro, 3 Casa, 4 Gato, 5 Pescado, 6 Tetera, 7 Función. |
-| `X` | Rota el modelo sobre el eje X. |
-| `Y` | Rota el modelo sobre el eje Y. |
-| `Z` | Rota el modelo sobre el eje Z. |
-| `Enter` | Reinicia la cámara a su posición inicial. |
-| `Esc` | Cierra el programa. |
-
-| Mouse | Acción |
-|---|---|
-| Clic izquierdo + arrastrar | Mueve la cámara orbital alrededor del modelo. |
-
-> El clic sobre el panel de herramientas no mueve la cámara.
-
----
-
-## Estructura del proyecto
-
-```
-.
-├── CMakeLists.txt
-├── README.md
-├── imgs/                          # Capturas del visualizador
-├── include/                       # Archivos de cabecera (.h)
-│   ├── Model.h                    # Clase base de los modelos
-│   ├── ModelImporter.h
-│   ├── OrbitCamera.h
-│   ├── Scene.h
-│   ├── ShaderProgram.h
-│   ├── WindowGL.h
-│   └── models/
-│       ├── Axes.h                 # Eje coordenado (GL_LINES)
-│       ├── Grid.h                 # Malla de referencia
-│       └── ImportedModel.h        # Modelos cargados desde .obj
-├── libs/                          # Librerías externas (Dear ImGui)
-├── obj/                           # Modelos .obj
-├── shaders/                       # Shaders GLSL (modelos y ejes)
-└── src/                           # Implementaciones (.cpp)
-    ├── main.cpp
-    ├── ModelImporter.cpp          # Lectura de archivos .obj
-    ├── OrbitCamera.cpp            # Cámara orbital
-    ├── Scene.cpp                  # Ventana, interfaz y ciclo de render
-    ├── ShaderProgram.cpp          # Compilación de shaders
-    ├── WindowGL.cpp
-    └── models/
-        ├── Axes.cpp
-        ├── Grid.cpp
-        └── ImportedModel.cpp
-```
-
----
-
-## Imágenes del visualizador
-
-### Interfaz y modelo en modo triángulos
-![Interfaz y superficie](imgs/interfaz.png)
-
-### Modo líneas
-![Líneas](imgs/lineas.png)
-
-### Modo puntos
-![Puntos](imgs/puntos.png)
